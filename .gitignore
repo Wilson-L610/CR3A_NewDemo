@@ -1,0 +1,41 @@
+# Python bytecode, caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+env/
+
+# IDE & OS temporary files
+.vscode/
+.idea/
+*.swp
+*.swo
+*.tmp
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+
+# Runtime camera captures & debug overlays (keep images/normal/ and images/jammed/)
+images/d405_*.jpg
+images/debug_*.jpg
+
+# Official SDK large PDF manuals & unrelated UI/media files (keep sdk/dobot_api.py & sdk/LICENSE)
+sdk/assets/*.pdf
+sdk/assets/**/*.pdf
+sdk/picture/
+sdk/__pycache__/
+sdk/ui.py
+
+# Local workstation config, backups, legacy scripts & private notes
+config/config.json
+config/*.local.json
+config/config.backup*.json
+lua_backup/
+demo_sort_order.py
+*.local.md
+notes/

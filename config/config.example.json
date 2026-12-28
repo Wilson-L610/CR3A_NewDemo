@@ -1,0 +1,155 @@
+{
+  "robot": {
+    "ip": "192.168.x.x",
+    "dashboard_port": 29999,
+    "feedback_port": 30004,
+    "user": 4,
+    "tool": 4,
+    "speed_factor": 50,
+    "max_speed_factor": 80,
+    "place_speed_factor": 20,
+    "motion_timeout_sec": 60.0
+  },
+  "safety": {
+    "soft_limits": {
+      "x": [-300.0, 310.0],
+      "y": [-160.0, 80.0],
+      "z": [-30.0, 235.0]
+    },
+    "tray_hover_offset_z": 50.0,
+    "p8_hover_offset_z": 30.0,
+    "photo_settle_sec": 0.5,
+    "suction_hold_sec": 0.4,
+    "drop_settle_sec": 0.3,
+    "post_drop_dwell_sec": 0.4,
+    "p8_sync_pos_tol_mm": 0.5,
+    "p8_sync_still_tol_mm": 0.15,
+    "p8_sync_stable_hits": 3,
+    "valve_switch_gap_sec": 0.05,
+    "blow_pulse_sec": 1.5,
+    "max_blow_pulse_sec": 3.0
+  },
+  "io": {
+    "vacuum_do": 10,
+    "blow_do": 9,
+    "buzzer_do": 5,
+    "light_green_do": 6,
+    "light_yellow_do": 7,
+    "light_red_do": 8,
+    "enable_stack_light": true,
+    "pusher_run_do": 2,
+    "pusher_dir_do": 3,
+    "belt_do": 4,
+    "hopper_has_part_di": 6,
+    "scan_has_part_di": 7,
+    "pusher_front_limit_di": 9,
+    "pusher_back_limit_di": 10
+  },
+  "poses": {
+    "P1": [240.0, -40.0, -20.0, -180.0, 0.0, 90.0],
+    "P2": [280.0, -40.0, -20.0, -180.0, 0.0, 90.0],
+    "P3": [280.0, 40.0, -20.0, -180.0, 0.0, 90.0],
+    "P4": [240.0, 40.0, -20.0, -180.0, 0.0, 90.0],
+    "P5": [-40.0, -120.0, 15.0, -180.0, 0.0, 90.0],
+    "P6": [140.0, -85.0, 105.0, 180.0, 0.0, 90.0],
+    "P7": [70.0, -80.0, 115.0, -180.0, 0.0, -60.0],
+    "P8": [-230.0, -120.0, 195.0, -180.0, 0.0, -60.0],
+    "P9": [155.0, -20.0, 95.0, -180.0, 0.0, -60.0],
+    "P10": [-290.0, -140.0, 210.0, -180.0, 0.0, -60.0]
+  },
+  "joints_ref": {
+    "P1": [117.0, 22.0, 100.0, -33.0, -90.0, 41.0],
+    "P2": [121.0, 27.0, 91.0, -29.0, -90.0, 46.0],
+    "P3": [128.0, 18.0, 105.0, -34.0, -90.0, 52.0],
+    "P4": [123.0, 12.0, 114.0, -37.0, -90.0, 47.0],
+    "P5": [73.0, 9.0, 108.0, -27.0, -90.0, -2.0],
+    "P8": [48.0, 15.0, 54.0, 22.0, -90.0, 123.0],
+    "P10": [44.0, 29.0, 28.0, 33.0, -90.0, 118.0]
+  },
+  "tray": {
+    "pick_z": -20.0,
+    "corner_mapping": {
+      "1": "P2(托盘点3)",
+      "2": "P1(托盘点2)",
+      "3": "mid(P2,P3)",
+      "4": "mid(P1,P4)",
+      "5": "P3(托盘点1)",
+      "6": "P4(托盘点4)"
+    },
+    "slots": {
+      "1": [280.0, -40.0, -20.0, -180.0, 0.0, 90.0],
+      "2": [240.0, -40.0, -20.0, -180.0, 0.0, 90.0],
+      "3": [280.0, 0.0, -20.0, -180.0, 0.0, 90.0],
+      "4": [240.0, 0.0, -20.0, -180.0, 0.0, 90.0],
+      "5": [280.0, 40.0, -20.0, -180.0, 0.0, 90.0],
+      "6": [240.0, 40.0, -20.0, -180.0, 0.0, 90.0]
+    }
+  },
+  "camera": {
+    "width": 640,
+    "height": 480,
+    "fps": 30,
+    "warmup_frames": 15
+  },
+  "vlm": {
+    "health_url": "http://127.0.0.1:8000/health",
+    "infer_url": "http://127.0.0.1:8000/infer",
+    "timeout_sec": 120,
+    "max_tokens": 512
+  },
+  "som": {
+    "crop_box": [115, 85, 322, 390],
+    "slot_radius": 42,
+    "color_bgr": [255, 0, 255],
+    "slots": {
+      "1": [178, 143],
+      "2": [271, 143],
+      "3": [178, 238],
+      "4": [271, 238],
+      "5": [178, 333],
+      "6": [271, 333]
+    }
+  },
+  "closed_loop": {
+    "enable_post_verify": true,
+    "max_retries_per_slot": 1,
+    "retry_suction_hold_sec": 0.75
+  },
+  "p8_check": {
+    "enabled": true,
+    "pose_name": "P10",
+    "joints_ref": [44.0, 29.0, 28.0, 33.0, -90.0, 118.0],
+    "settle_sec": 0.5,
+    "jam_buzzer_sec": 2.0,
+    "jam_recheck_interval_sec": 5.0,
+    "jam_max_recheck_rounds": 0,
+    "roi_box": [195, 125, 435, 365],
+    "tube_center": [315, 241],
+    "tube_mask_radius": 96,
+    "inner_mask_radius": 66,
+    "edge_grad_threshold": 15.0,
+    "min_ring_white_px": 600,
+    "min_ring_sectors": 4,
+    "max_tokens": 128,
+    "ref_normal_dir": "images/p8_ref/normal",
+    "ref_jammed_dir": "images/p8_ref/jammed"
+  },
+  "feeder": {
+    "max_batch_count": 6,
+    "p5_hover_offset_z": 50.0,
+    "p5_pre_suck_offset_z": 10.0,
+    "p5_pre_suck_sec": 1.5,
+    "p5_liftoff_offset_z": 100.0,
+    "tray_place_settle_sec": 0.25,
+    "tray_place_blow_sec": 1.0,
+    "tray_post_release_sec": 0.2,
+    "poll_interval_sec": 0.05,
+    "pusher_limit_timeout_sec": 6.0,
+    "belt_travel_timeout_sec": 6.0,
+    "belt_sweep_timeout_sec": 6.0,
+    "scan_debounce_count": 3,
+    "max_push_attempts_per_piece": 8,
+    "enable_parallel_prefeed": true,
+    "parallel_prefeed_delay_sec": 0.0
+  }
+}

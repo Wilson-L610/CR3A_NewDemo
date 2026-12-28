@@ -1,0 +1,8 @@
+# Verified on Python 3.13.14 (Windows x64)
+# Core camera, vision, and numerical dependencies
+pyrealsense2==2.59.2.11152
+opencv-python==5.1.0.95
+numpy==2.5.4
+
+# Required by Dobot TCP-IP-Python-V4 SDK (sdk/dobot_api.py)
+requests==2.34.2
